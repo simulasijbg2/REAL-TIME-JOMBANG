@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Real Time - Cabang Jombang</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --header-bg: #0f172a;
+      --text: #0f172a;
+      --primary: #1d4ed8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Switcher Bar (ringkas agar tidak menumpuk dengan header halaman di dalam iframe) */
+    .switcher-bar {
+      background: #1e293b;
+      color: #fff;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .switcher-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    /* Switcher Pills */
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .switch-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .switch-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+    .switch-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+
+    .icon-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .icon-btn:hover { background: #334155; color: #fff; }
+
+    /* Iframe Container */
+    .frame-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: calc(100vh - 46px);
+    }
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: calc(100vh - 46px);
+      background: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="switcher-bar">
+    <span class="switcher-label">Pilih Tampilan Laporan :</span>
+    <div class="nav-actions">
+      <button type="button" id="btnAM" class="switch-btn active" onclick="selectReport('am')">
+        1. Laporan Per AM
+      </button>
+      <button type="button" id="btnAS" class="switch-btn" onclick="selectReport('as')">
+        2. Laporan Per Area Spv (AS)
+      </button>
+      <a id="openNewTabLink" href="https://simulasijbg2.github.io/REAL-TIME-JBG/" target="_blank" rel="noopener" class="icon-btn" title="Buka link aktif di tab baru">
+        Buka Tab Baru ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="frame-wrapper">
+    <iframe id="reportFrame" src="https://simulasijbg2.github.io/REAL-TIME-JBG/" title="Laporan Real Time"></iframe>
+  </main>
+
+  <script>
+    const REPORT_LINKS = {
+      am: 'https://simulasijbg2.github.io/REAL-TIME-JBG/',
+      as: 'https://simulasijbg2.github.io/REAL-TIME-JBG---AS/'
+    };
+
+    function selectReport(type) {
+      document.getElementById('btnAM').classList.toggle('active', type === 'am');
+      document.getElementById('btnAS').classList.toggle('active', type === 'as');
+
+      const targetUrl = REPORT_LINKS[type];
+      document.getElementById('reportFrame').src = targetUrl;
+      document.getElementById('openNewTabLink').href = targetUrl;
+    }
+
+    selectReport('am');
+  </script>
+</body>
+</html>
