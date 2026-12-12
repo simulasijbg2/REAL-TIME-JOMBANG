@@ -2,147 +2,420 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
   <title>Laporan Real Time - Cabang Jombang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f1f5f9;
-      --header-bg: #0f172a;
-      --text: #0f172a;
-      --primary: #1d4ed8;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      --surface: #ffffff;
+      --nav-bg: rgba(15, 23, 42, 0.96);
+      --pill-track: #0b1120;
+      --primary: #2563eb;
+      --primary-grad: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --text-main: #0f172a;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --top-h: 54px;
+      --bottom-h: 64px;
     }
 
-    /* Top Switcher Bar (ringkas agar tidak menumpuk dengan header halaman di dalam iframe) */
-    .switcher-bar {
-      background: #1e293b;
-      color: #fff;
-      padding: 8px 20px;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .app-shell {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* TOP BAR (Desktop & Mobile Compact Header) */
+    .top-bar {
+      height: var(--top-h);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 16px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid #334155;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .switcher-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #94a3b8;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
+      flex-shrink: 0;
+      z-index: 50;
     }
 
-    /* Switcher Pills */
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .switch-btn {
-      background: #0f172a;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12.5px;
-      transition: 0.2s;
+    .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-    }
-    .switch-btn:hover {
-      background: #334155;
-      color: #fff;
-    }
-    .switch-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 6px 11px;
+      border-radius: 999px;
+      min-width: 0;
     }
 
-    .icon-btn {
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 8px;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* DESKTOP SEGMENTED SWITCHER */
+    .desktop-switcher {
+      display: inline-flex;
+      background: var(--pill-track);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      gap: 4px;
+    }
+
+    .desk-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .desk-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .desk-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .desk-btn.active {
+      background: var(--primary-grad);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    /* ACTION BUTTONS (Refresh & Open Tab) - Disembunyikan */
+    .quick-actions {
+      display: none !important;
+    }
+
+    .act-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 600;
+      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
+      transition: 0.18s;
     }
-    .icon-btn:hover { background: #334155; color: #fff; }
 
-    /* Iframe Container */
-    .frame-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      min-height: calc(100vh - 46px);
+    .act-btn:hover, .act-btn:active {
+      background: #334155;
+      color: #fff;
     }
+
+    .act-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* LOADING LINE */
+    .progress-track {
+      height: 2.5px;
+      width: 100%;
+      background: transparent;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #facc15);
+      transition: width 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .progress-fill.loading { width: 80%; opacity: 1; }
+    .progress-fill.done { width: 100%; opacity: 0; }
+
+    /* MAIN VIEWPORT (IFRAME) */
+    .frame-stage {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
     iframe {
       width: 100%;
-      flex: 1;
+      height: 100%;
       border: none;
-      min-height: calc(100vh - 46px);
-      background: #f1f5f9;
+      display: block;
+      background: var(--bg);
+      transition: opacity 0.2s ease;
+    }
+
+    iframe.loading-fade {
+      opacity: 0.4;
+    }
+
+    /* MOBILE BOTTOM NAVIGATION BAR (Thumb-Friendly) */
+    .mobile-bottom-nav {
+      display: none;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(2, 6, 23, 0.18);
+    }
+
+    .mob-tab {
+      flex: 1;
+      border: 1px solid transparent;
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 8px 6px;
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .mob-tab svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mob-tab.active {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.45);
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.38);
+    }
+
+    /* RESPONSIVE BREAKPOINT FOR MOBILE PHONES */
+    @media (max-width: 768px) {
+      :root {
+        --top-h: 46px;
+      }
+      .top-bar {
+        padding: 0 10px;
+      }
+      .desktop-switcher {
+        display: none;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+      }
+      .act-label {
+        display: none;
+      }
+      .act-btn {
+        width: 34px;
+        padding: 0;
+      }
+      .status-badge {
+        padding: 5px 10px;
+        max-width: 100%;
+      }
+      .status-text {
+        font-size: 11.5px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header class="switcher-bar">
-    <span class="switcher-label">Pilih Tampilan Laporan :</span>
-    <div class="nav-actions">
-      <button type="button" id="btnAM" class="switch-btn active" onclick="selectReport('am')">
-        1. Laporan Per AM
-      </button>
-      <button type="button" id="btnAS" class="switch-btn" onclick="selectReport('as')">
-        2. Laporan Per Area Spv (AS)
-      </button>
-      <a id="openNewTabLink" href="https://simulasijbg2.github.io/REAL-TIME-JBG/" target="_blank" rel="noopener" class="icon-btn" title="Buka link aktif di tab baru">
-        Buka Tab Baru ↗
-      </a>
-    </div>
-  </header>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span class="status-text" id="activeStatusText">Aktif: Laporan Per AM</span>
+      </div>
 
-  <main class="frame-wrapper">
-    <iframe id="reportFrame" src="https://simulasijbg2.github.io/REAL-TIME-JBG/" title="Laporan Real Time"></iframe>
-  </main>
+      <!-- Switcher khusus layar Desktop / Tablet lebar -->
+      <nav class="desktop-switcher" aria-label="Pilihan Laporan Desktop">
+        <button type="button" id="deskBtnAM" class="desk-btn active" onclick="selectReport('am')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Laporan Per AM
+        </button>
+
+        <button type="button" id="deskBtnAS" class="desk-btn" onclick="selectReport('as')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          Laporan Per Area Spv (AS)
+        </button>
+      </nav>
+
+      <div class="quick-actions">
+        <button type="button" class="act-btn" onclick="reloadReport()" title="Muat ulang laporan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span class="act-label">Refresh</span>
+        </button>
+
+        <a id="openNewTabLink" href="https://simulasijbg2.github.io/REAL-TIME-JBG/" target="_blank" rel="noopener" class="act-btn" title="Buka halaman di tab baru">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span class="act-label">Tab Baru</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <!-- MAIN FRAME -->
+    <main class="frame-stage">
+      <iframe id="reportFrame" src="https://simulasijbg2.github.io/REAL-TIME-JBG/" title="Laporan Real Time"></iframe>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (Khusus HP agar nyaman dijangkau ibu jari) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Laporan HP">
+      <button type="button" id="mobBtnAM" class="mob-tab active" onclick="selectReport('am')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>1. Per AM</span>
+      </button>
+
+      <button type="button" id="mobBtnAS" class="mob-tab" onclick="selectReport('as')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>2. Per Area Spv (AS)</span>
+      </button>
+    </nav>
+  </div>
 
   <script>
-    const REPORT_LINKS = {
-      am: 'https://simulasijbg2.github.io/REAL-TIME-JBG/',
-      as: 'https://simulasijbg2.github.io/REAL-TIME-JBG---AS/'
+    const REPORTS = {
+      am: {
+        url: 'https://simulasijbg2.github.io/REAL-TIME-JBG/',
+        label: 'Aktif: Laporan Per AM'
+      },
+      as: {
+        url: 'https://simulasijbg2.github.io/REAL-TIME-JBG---AS/',
+        label: 'Aktif: Laporan Per Area Spv (AS)'
+      }
     };
 
-    function selectReport(type) {
-      document.getElementById('btnAM').classList.toggle('active', type === 'am');
-      document.getElementById('btnAS').classList.toggle('active', type === 'as');
+    let activeType = 'am';
+    const frame = document.getElementById('reportFrame');
+    const progressFill = document.getElementById('progressFill');
 
-      const targetUrl = REPORT_LINKS[type];
-      document.getElementById('reportFrame').src = targetUrl;
-      document.getElementById('openNewTabLink').href = targetUrl;
+    frame.addEventListener('load', () => {
+      frame.classList.remove('loading-fade');
+      progressFill.classList.remove('loading');
+      progressFill.classList.add('done');
+    });
+
+    function selectReport(type) {
+      activeType = type;
+      const item = REPORTS[type];
+
+      document.getElementById('deskBtnAM').classList.toggle('active', type === 'am');
+      document.getElementById('deskBtnAS').classList.toggle('active', type === 'as');
+      document.getElementById('mobBtnAM').classList.toggle('active', type === 'am');
+      document.getElementById('mobBtnAS').classList.toggle('active', type === 'as');
+
+      document.getElementById('activeStatusText').textContent = item.label;
+      document.getElementById('openNewTabLink').href = item.url;
+
+      progressFill.classList.remove('done');
+      progressFill.classList.add('loading');
+      frame.classList.add('loading-fade');
+      frame.src = item.url;
+    }
+
+    function reloadReport() {
+      const item = REPORTS[activeType];
+      progressFill.classList.remove('done');
+      progressFill.classList.add('loading');
+      frame.classList.add('loading-fade');
+      frame.src = item.url + '?t=' + Date.now();
     }
 
     selectReport('am');
